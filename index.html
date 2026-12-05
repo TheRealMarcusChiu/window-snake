@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Window Snake</title>
+  <meta name="description" content="Snake, played by switching the windows of a Toronto skyscraper on and off.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>try { if (localStorage.getItem('ws-theme') === 'day') document.documentElement.dataset.theme = 'day'; } catch {}</script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <img class="photo" id="photo" src="assets/toronto-towers.jpg" width="1800" height="1200" alt="">
+    <div class="wash"></div>
+    <canvas id="board" role="img" aria-label="Snake board drawn on the windows of a skyscraper facade"></canvas>
+  </div>
+
+  <header class="masthead" id="masthead">
+    <h1>Window Snake</h1>
+    <p class="tally"><span>Score <b id="score">0</b></span> <span>Best <b id="best">0</b></span></p>
+    <p class="status" id="status" aria-live="polite">Press an arrow, or swipe the tower</p>
+  </header>
+
+  <nav class="controls" aria-label="Game controls">
+    <div class="pad">
+      <button type="button" data-dir="up" aria-label="Up">↑</button>
+      <button type="button" data-dir="left" aria-label="Left">←</button>
+      <button type="button" data-dir="down" aria-label="Down">↓</button>
+      <button type="button" data-dir="right" aria-label="Right">→</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="play">Start</button>
+      <button type="button" id="restart">Restart</button>
+      <button type="button" id="open-settings">Settings</button>
+    </div>
+  </nav>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog">
+      <h2 id="settings-title">Settings</h2>
+      <fieldset>
+        <legend>Light</legend>
+        <label><input type="radio" name="theme" value="night"> Night</label>
+        <label><input type="radio" name="theme" value="day"> Day</label>
+      </fieldset>
+      <p class="keys">Reach the white windows. Avoid the edges and your own trail.</p>
+      <p class="keys">Arrows or WASD steer · Space pauses · R restarts</p>
+      <p class="credit">Photograph: <a href="https://unsplash.com/photos/low-angle-photo-of-high-rise-buildings-PhYq704ffdA" rel="noopener">Sean Pollock / Unsplash</a> (Unsplash License). One photograph, retoned for day and night.</p>
+      <button value="close">Done</button>
+    </form>
+  </dialog>
+</body>
+</html>
