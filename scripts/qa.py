@@ -96,13 +96,14 @@ def run(base):
         page.keyboard.press("w")
         page.wait_for_timeout(400)
         check(board(page, "status") == "running", "queued reverse (left -> d) is ignored, no self-kill")
-        page.screenshot(path=str(OUT / "desktop-night-running.png"))
 
+        # Screenshot only after pausing: a slow capture while running can let the snake hit the wall first
         page.keyboard.press("Space")
         check(wait_status(page, "paused", 500), "Space pauses")
         frozen = head(page); page.wait_for_timeout(500)
         check(head(page) == frozen, "paused snake does not move")
         check("Paused" in page.inner_text("#status"), "paused status message shown")
+        page.screenshot(path=str(OUT / "desktop-night-paused.png"))
 
         page.keyboard.press("r")
         check(board(page, "status") == "running" and board(page, "length") == "3", "R restarts a fresh running game")
